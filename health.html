@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zawgyi’s Pharmacy — Health Tips</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Zawgyi’s Pharmacy</h1>
+          <div class="tag">Health Tips</div>
+        </div>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+      <nav aria-label="Primary">
+        <a class="navlink" href="index.html">Home</a>
+        <a class="navlink" href="products.html">Products</a>
+        <a class="navlink" href="health.html">Health Tips</a>
+        <a class="navlink" href="news.html">News</a>
+        <a class="navlink" href="events.html">Events</a>
+        <a class="navlink" href="tenants.html">Partners</a>
+        <a class="navlink" href="contact.html">Contact</a>
+        <a class="navlink" href="login.html">Admin</a>
+      </nav>
+    </div>
+    <div class="container mobile-nav" id="mobileNav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="health.html">Health Tips</a>
+      <a href="news.html">News</a>
+      <a href="events.html">Events</a>
+      <a href="tenants.html">Partners</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Admin</a>
+    </div>
+  </header>
+
+  <div class="container breadcrumb" id="breadcrumb"></div>
+
+  <main id="main" class="container">
+    <div class="card">
+      <h2 style="margin:0;">Health Tips</h2>
+      <p class="muted" style="margin:6px 0 0;">
+        Beginner-friendly, practical articles. Uses progressive disclosure (details/summary) to keep pages scannable.
+      </p>
+    </div>
+
+    <div class="grid-2" id="healthList" aria-live="polite"></div>
+  </main>
+
+  <div class="back-to-top" id="backToTop"><button aria-label="Back to top">↑</button></div>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Zawgyi’s Pharmacy</strong>
+        <div class="small">Health info is general education only; not medical advice.</div>
+      </div>
+      <div class="small">
+        <div><a href="products.html">Browse Products</a></div>
+        <div><a href="contact.html">Contact & FAQ</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

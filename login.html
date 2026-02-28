@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zawgyi’s Pharmacy — Admin Login</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Zawgyi’s Pharmacy</h1>
+          <div class="tag">Admin Login</div>
+        </div>
+      </div>
+      <nav aria-label="Primary">
+        <a class="navlink" href="index.html">Home</a>
+        <a class="navlink" href="products.html">Products</a>
+        <a class="navlink" href="health.html">Health Tips</a>
+        <a class="navlink" href="news.html">News</a>
+        <a class="navlink" href="events.html">Events</a>
+        <a class="navlink" href="tenants.html">Partners</a>
+        <a class="navlink" href="contact.html">Contact</a>
+        <a class="navlink" href="login.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container breadcrumb" id="breadcrumb"></div>
+
+  <main id="main" class="container">
+    <div class="grid-2">
+      <div class="card">
+        <h2 style="margin-top:0;">Login</h2>
+        <p class="muted">Simulated login for coursework (LocalStorage). Demonstrates error prevention and clear feedback.</p>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password" required />
+          </div>
+
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="btn primary" type="submit">Login</button>
+            <button class="btn" type="button" id="demoHint">Use demo credentials</button>
+          </div>
+
+          <div class="notice" style="margin-top:12px;">
+            <strong>Demo credentials</strong>
+            <div class="muted">Username: <b>admin</b> • Password: <b>admin123</b></div>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0;">Why login?</h2>
+        <p class="muted">
+          The admin dashboard manages Announcements, News, Events, and Partners. Changes appear automatically on public pages.
+        </p>
+        <div class="notice">
+          <strong>Security note (demo)</strong>
+          <div class="muted">GitHub Pages is static. This login is for prototype demonstration only (not secure).</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Zawgyi’s Pharmacy</strong>
+        <div class="small">Admin features: CRUD via LocalStorage.</div>
+      </div>
+      <div class="small">
+        <div><a href="index.html">Home</a></div>
+        <div><a href="contact.html">Contact & FAQ</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

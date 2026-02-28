@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zawgyi’s Pharmacy — Contact & FAQ</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Zawgyi’s Pharmacy</h1>
+          <div class="tag">Contact & FAQ</div>
+        </div>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+      <nav aria-label="Primary">
+        <a class="navlink" href="index.html">Home</a>
+        <a class="navlink" href="products.html">Products</a>
+        <a class="navlink" href="health.html">Health Tips</a>
+        <a class="navlink" href="news.html">News</a>
+        <a class="navlink" href="events.html">Events</a>
+        <a class="navlink" href="tenants.html">Partners</a>
+        <a class="navlink" href="contact.html">Contact</a>
+        <a class="navlink" href="login.html">Admin</a>
+      </nav>
+    </div>
+    <div class="container mobile-nav" id="mobileNav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="health.html">Health Tips</a>
+      <a href="news.html">News</a>
+      <a href="events.html">Events</a>
+      <a href="tenants.html">Partners</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Admin</a>
+    </div>
+  </header>
+
+  <div class="container breadcrumb" id="breadcrumb"></div>
+
+  <main id="main" class="container">
+    <section class="grid-2">
+      <div class="card">
+        <h2 style="margin-top:0;">Contact Us</h2>
+        <p class="muted">This form demonstrates validation and error prevention (no backend submission).</p>
+
+        <form id="contactForm" novalidate>
+          <div class="controls">
+            <div class="field" style="flex:1; min-width:240px;">
+              <label for="cName">Full name</label>
+              <input id="cName" type="text" required minlength="2" placeholder="e.g., Aung Min" />
+            </div>
+            <div class="field" style="flex:1; min-width:240px;">
+              <label for="cEmail">Email</label>
+              <input id="cEmail" type="email" required placeholder="name@example.com" />
+            </div>
+          </div>
+
+          <div class="controls">
+            <div class="field" style="flex:1;">
+              <label for="cTopic">Topic</label>
+              <select id="cTopic" required>
+                <option value="">Select a topic</option>
+                <option>Product inquiry</option>
+                <option>Event question</option>
+                <option>Partner/tenant</option>
+                <option>General feedback</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cMsg">Message</label>
+            <textarea id="cMsg" required minlength="10" placeholder="Write your question here…"></textarea>
+          </div>
+
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="btn primary" type="submit">Send (Demo)</button>
+            <button class="btn" type="reset">Clear</button>
+          </div>
+
+          <div id="formError" class="notice" style="display:none; margin-top:10px; border-left:6px solid var(--warning);">
+            <strong>Fix the highlighted fields</strong>
+            <div class="muted">Please ensure all required fields are valid before submitting.</div>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0;">FAQ</h2>
+        <div class="list">
+          <details class="item">
+            <summary><strong>Is this a real pharmacy service?</strong></summary>
+            <div class="meta">No. This is a static coursework prototype for PSB505IT.</div>
+          </details>
+
+          <details class="item">
+            <summary><strong>How do admin updates work?</strong></summary>
+            <div class="meta">Admin edits are saved to LocalStorage and rendered on public pages automatically.</div>
+          </details>
+
+          <details class="item">
+            <summary><strong>Why do you show safety notes?</strong></summary>
+            <div class="meta">To support error prevention, trust, and safe user decision-making.</div>
+          </details>
+
+          <details class="item">
+            <summary><strong>Where do I login?</strong></summary>
+            <div class="meta">Go to the Admin Login page. Demo credentials: admin / admin123.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="back-to-top" id="backToTop"><button aria-label="Back to top">↑</button></div>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Zawgyi’s Pharmacy</strong>
+        <div class="small">Contact form is validation-only (no server). Demonstrates usability heuristics.</div>
+      </div>
+      <div class="small">
+        <div><a href="index.html">Home</a></div>
+        <div><a href="login.html">Admin Login</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Contact form validation (error prevention + clear feedback)
+    document.addEventListener("DOMContentLoaded", ()=>{
+      const form = document.getElementById("contactForm");
+      const err = document.getElementById("formError");
+
+      form.addEventListener("submit", (e)=>{
+        e.preventDefault();
+        err.style.display = "none";
+
+        // simple custom validation
+        const fields = ["cName","cEmail","cTopic","cMsg"].map(id=>document.getElementById(id));
+        let ok = true;
+
+        fields.forEach(f=>{
+          f.style.borderColor = "var(--border)";
+          if(!f.checkValidity()){
+            ok = false;
+            f.style.borderColor = "rgba(181,116,0,.6)";
+          }
+        });
+
+        if(!ok){
+          err.style.display = "block";
+          window.ZP.toast("Form not sent", "Please correct the highlighted fields.", "warn");
+          return;
+        }
+
+        window.ZP.toast("Sent (Demo)", "Thanks! In a real system, this would be submitted to support.");
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>

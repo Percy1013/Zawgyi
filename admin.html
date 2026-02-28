@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zawgyi’s Pharmacy — Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Zawgyi’s Pharmacy</h1>
+          <div class="tag">Admin Dashboard</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn" href="index.html">View Site</a>
+        <button class="btn danger" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container breadcrumb" id="breadcrumb"></div>
+
+  <main id="main" class="container">
+    <div class="card" id="adminRoot">
+      <h2 style="margin-top:0;">Content Management</h2>
+      <p class="muted" style="margin-top:6px;">
+        Edit content safely with confirmation prompts and success feedback (toasts).
+        Last refreshed: <b id="lastUpdated">—</b>
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Admin sections">
+        <button class="tab" role="tab" aria-selected="true" data-tab="announcements">Announcements</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="news">News</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="events">Events</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="tenants">Partners</button>
+      </div>
+
+      <div class="hr"></div>
+
+      <!-- Announcements -->
+      <section class="admin-panel" data-panel="announcements">
+        <h3>Announcements</h3>
+
+        <form id="annForm" class="card" style="margin-top:10px;">
+          <input id="annId" type="hidden" />
+          <div class="controls">
+            <div class="field" style="flex:1; min-width:240px;">
+              <label for="annTitle">Title</label>
+              <input id="annTitle" required placeholder="e.g., Free pharmacist consultation" />
+            </div>
+            <div class="field" style="min-width:200px;">
+              <label for="annDate">Date</label>
+              <input id="annDate" type="date" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="annMessage">Message</label>
+            <textarea id="annMessage" required placeholder="Short announcement message…"></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" type="submit">Save</button>
+            <button class="btn" type="button" id="annClear">Clear</button>
+          </div>
+          <div class="small">Appears on: Home page</div>
+        </form>
+
+        <div class="card" style="margin-top:10px;">
+          <table class="table" aria-label="Announcements table">
+            <thead>
+              <tr><th>Date</th><th>Announcement</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="annTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- News -->
+      <section class="admin-panel" data-panel="news" style="display:none;">
+        <h3>News & Updates</h3>
+
+        <form id="newsForm" class="card" style="margin-top:10px;">
+          <input id="newsId" type="hidden" />
+          <div class="controls">
+            <div class="field" style="flex:1; min-width:240px;">
+              <label for="newsTitle">Title</label>
+              <input id="newsTitle" required placeholder="e.g., Flu season reminder" />
+            </div>
+            <div class="field" style="min-width:200px;">
+              <label for="newsDate">Date</label>
+              <input id="newsDate" type="date" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="newsExcerpt">Excerpt (short summary)</label>
+            <input id="newsExcerpt" required placeholder="One-sentence summary for scannability…" />
+          </div>
+          <div class="field">
+            <label for="newsContent">Content</label>
+            <textarea id="newsContent" required placeholder="Full news content…"></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" type="submit">Save</button>
+            <button class="btn" type="button" id="newsClear">Clear</button>
+          </div>
+          <div class="small">Appears on: News page + Home (latest)</div>
+        </form>
+
+        <div class="card" style="margin-top:10px;">
+          <table class="table" aria-label="News table">
+            <thead>
+              <tr><th>Date</th><th>Post</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="newsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Events -->
+      <section class="admin-panel" data-panel="events" style="display:none;">
+        <h3>Events & Calendar</h3>
+
+        <form id="evForm" class="card" style="margin-top:10px;">
+          <input id="evId" type="hidden" />
+          <div class="controls">
+            <div class="field" style="flex:1; min-width:240px;">
+              <label for="evTitle">Title</label>
+              <input id="evTitle" required placeholder="e.g., Blood pressure screening" />
+            </div>
+            <div class="field" style="flex:1; min-width:220px;">
+              <label for="evLocation">Location</label>
+              <input id="evLocation" required placeholder="e.g., In-store / Online live" />
+            </div>
+          </div>
+          <div class="controls">
+            <div class="field" style="min-width:200px;">
+              <label for="evDate">Date</label>
+              <input id="evDate" type="date" required />
+            </div>
+            <div class="field" style="min-width:200px;">
+              <label for="evTime">Time (24h)</label>
+              <input id="evTime" required placeholder="e.g., 18:30" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="evDesc">Description</label>
+            <textarea id="evDesc" required placeholder="What the event is about…"></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" type="submit">Save</button>
+            <button class="btn" type="button" id="evClear">Clear</button>
+          </div>
+          <div class="small">Appears on: Events page + Home (upcoming)</div>
+        </form>
+
+        <div class="card" style="margin-top:10px;">
+          <table class="table" aria-label="Events admin table">
+            <thead>
+              <tr><th>Date/Time</th><th>Event</th><th>Location</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="eventsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tenants -->
+      <section class="admin-panel" data-panel="tenants" style="display:none;">
+        <h3>Partners / Tenants</h3>
+
+        <form id="tenForm" class="card" style="margin-top:10px;">
+          <input id="tenId" type="hidden" />
+          <div class="controls">
+            <div class="field" style="flex:1; min-width:240px;">
+              <label for="tenName">Name</label>
+              <input id="tenName" required placeholder="e.g., GreenLeaf Clinic" />
+            </div>
+            <div class="field" style="min-width:240px;">
+              <label for="tenType">Type</label>
+              <input id="tenType" required placeholder="e.g., Clinic / Brand / Skincare Partner" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="tenSummary">Summary</label>
+            <input id="tenSummary" required placeholder="Short description for users…" />
+          </div>
+          <div class="controls">
+            <div class="field" style="flex:1; min-width:240px;">
+              <label for="tenContact">Contact</label>
+              <input id="tenContact" required placeholder="email or phone (demo)" />
+            </div>
+            <div class="field" style="flex:1; min-width:240px;">
+              <label for="tenHours">Hours</label>
+              <input id="tenHours" required placeholder="e.g., Mon–Fri 10:00–19:00" />
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" type="submit">Save</button>
+            <button class="btn" type="button" id="tenClear">Clear</button>
+          </div>
+          <div class="small">Appears on: Partners page</div>
+        </form>
+
+        <div class="card" style="margin-top:10px;">
+          <table class="table" aria-label="Tenants admin table">
+            <thead>
+              <tr><th>Name</th><th>Summary</th><th>Contact/Hours</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="tenantsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="hr"></div>
+
+      <div class="btn-row">
+        <button class="btn danger" id="resetSeedBtn">Reset to Starter Dataset</button>
+        <a class="btn" href="index.html">Back to Site</a>
+      </div>
+
+      <div class="small" style="margin-top:10px;">
+        Tip: Updates appear on public pages immediately after refresh.
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Zawgyi’s Pharmacy</strong>
+        <div class="small">Admin actions use confirmation dialogs and success toasts for visibility.</div>
+      </div>
+      <div class="small">
+        <div><a href="index.html">Home</a></div>
+        <div><a href="products.html">Products</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

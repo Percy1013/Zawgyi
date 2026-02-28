@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zawgyi’s Pharmacy — Home</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Zawgyi’s Pharmacy</h1>
+          <div class="tag">Online Pharmacy Portal (Static Demo)</div>
+        </div>
+      </div>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+
+      <nav aria-label="Primary">
+        <a class="navlink" href="index.html">Home</a>
+        <a class="navlink" href="products.html">Products</a>
+        <a class="navlink" href="health.html">Health Tips</a>
+        <a class="navlink" href="news.html">News</a>
+        <a class="navlink" href="events.html">Events</a>
+        <a class="navlink" href="tenants.html">Partners</a>
+        <a class="navlink" href="contact.html">Contact</a>
+        <a class="navlink" href="login.html">Admin</a>
+      </nav>
+    </div>
+
+    <div class="container mobile-nav" id="mobileNav" aria-label="Mobile Primary">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="health.html">Health Tips</a>
+      <a href="news.html">News</a>
+      <a href="events.html">Events</a>
+      <a href="tenants.html">Partners</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Admin</a>
+    </div>
+  </header>
+
+  <div class="container breadcrumb" id="breadcrumb"></div>
+
+  <main id="main" class="container">
+    <section class="hero" aria-label="Hero">
+      <div class="hero-grid">
+        <div>
+          <h2>Everyday health support — simple, clear, and safe.</h2>
+          <p>
+            This portal demonstrates an online pharmacy experience with searchable products, health tips,
+            news updates, events, and partner information. Admin updates are simulated using LocalStorage.
+          </p>
+
+          <div class="btn-row">
+            <a class="btn primary" href="products.html">Browse Products</a>
+            <a class="btn" href="health.html">Read Health Tips</a>
+          </div>
+
+          <div class="hero-badges" aria-label="Highlights">
+            <span class="badge">Accessible design</span>
+            <span class="badge">Responsive layout</span>
+            <span class="badge">Error prevention</span>
+            <span class="badge">Admin CRUD (LocalStorage)</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Quick Safety Notes</h3>
+          <p class="muted">
+            Always read product labels. Avoid double-dosing the same active ingredient.
+            Seek professional advice if unsure, especially for children, pregnancy, or chronic conditions.
+          </p>
+          <div class="notice" role="note">
+            <strong>System status</strong>
+            <div class="muted">Admin can edit announcements/news/events/partners and updates will appear here.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3" aria-label="Home sections">
+      <div class="card">
+        <h3>Announcements</h3>
+        <div class="list" id="homeAnnouncements" role="list" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h3>Latest News</h3>
+        <div class="list" id="homeNews" role="list" aria-live="polite"></div>
+        <div style="margin-top:10px;">
+          <a class="btn" href="news.html">View all news</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Upcoming Events</h3>
+        <div class="list" id="homeEvents" role="list" aria-live="polite"></div>
+        <div style="margin-top:10px;">
+          <a class="btn" href="events.html">View calendar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="back-to-top" id="backToTop"><button aria-label="Back to top">↑</button></div>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Zawgyi’s Pharmacy</strong>
+        <div class="small">Static coursework demo for PSB505IT (GitHub Pages). Not a real medical service.</div>
+      </div>
+      <div class="small">
+        <div><a href="contact.html">Contact & FAQ</a></div>
+        <div><a href="login.html">Admin Login</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
